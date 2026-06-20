@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Pro</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:380px;
+}
+
+.calculadora{
+background:#1e293b;
+padding:20px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+.tela{
+width:100%;
+height:90px;
+background:#0f172a;
+border:none;
+border-radius:15px;
+color:white;
+font-size:2rem;
+text-align:right;
+padding:20px;
+margin-bottom:15px;
+}
+
+.botoes{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+button{
+height:65px;
+border:none;
+border-radius:15px;
+font-size:1.3rem;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.numero{
+background:#334155;
+color:white;
+}
+
+.operador{
+background:#f97316;
+color:white;
+}
+
+.igual{
+background:#22c55e;
+color:white;
+}
+
+.limpar{
+background:#ef4444;
+color:white;
+}
+
+.historico{
+margin-top:20px;
+background:#1e293b;
+padding:15px;
+border-radius:20px;
+color:white;
+max-height:200px;
+overflow-y:auto;
+}
+
+.historico h3{
+margin-bottom:10px;
+}
+
+.historico p{
+padding:5px 0;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="calculadora">
+
+<input
+type="text"
+id="tela"
+class="tela"
+readonly>
+
+<div class="botoes">
+
+<button class="operador" onclick="raiz()">√</button>
+<button class="operador" onclick="potencia()">x²</button>
+<button class="operador" onclick="porcentagem()">%</button>
+<button class="limpar" onclick="limpar()">C</button>
+
+<button class="numero" onclick="adicionar('7')">7</button>
+<button class="numero" onclick="adicionar('8')">8</button>
+<button class="numero" onclick="adicionar('9')">9</button>
+<button class="operador" onclick="adicionar('/')">÷</button>
+
+<button class="numero" onclick="adicionar('4')">4</button>
+<button class="numero" onclick="adicionar('5')">5</button>
+<button class="numero" onclick="adicionar('6')">6</button>
+<button class="operador" onclick="adicionar('*')">×</button>
+
+<button class="numero" onclick="adicionar('1')">1</button>
+<button class="numero" onclick="adicionar('2')">2</button>
+<button class="numero" onclick="adicionar('3')">3</button>
+<button class="operador" onclick="adicionar('-')">−</button>
+
+<button class="numero" onclick="adicionar('0')">0</button>
+<button class="numero" onclick="adicionar('.')">.</button>
+<button class="operador" onclick="apagar()">⌫</button>
+<button class="operador" onclick="adicionar('+')">+</button>
+
+<button
+class="igual"
+style="grid-column:span 4;"
+onclick="calcular()">=</button>
+
+</div>
+
+</div>
+
+<div class="historico">
+<h3>Histórico</h3>
+<div id="historico"></div>
+</div>
+
+</div>
+
+<script>
+
+function adicionar(valor){
+document.getElementById("tela").value += valor;
+}
+
+function limpar(){
+document.getElementById("tela").value = "";
+}
+
+function apagar(){
+let tela = document.getElementById("tela");
+tela.value = tela.value.slice(0,-1);
+}
+
+function porcentagem(){
+let tela = document.getElementById("tela");
+try{
+tela.value = eval(tela.value)/100;
+}catch{}
+}
+
+function raiz(){
+let tela = document.getElementById("tela");
+try{
+tela.value = Math.sqrt(eval(tela.value));
+}catch{}
+}
+
+function potencia(){
+let tela = document.getElementById("tela");
+try{
+tela.value = Math.pow(eval(tela.value),2);
+}catch{}
+}
+
+function calcular(){
+
+try{
+
+let expressao =
+document.getElementById("tela").value;
+
+let resultado = eval(expressao);
+
+document.getElementById("tela").value =
+resultado;
+
+document.getElementById("historico").innerHTML =
+`<p>${expressao} = ${resultado}</p>` +
+document.getElementById("historico").innerHTML;
+
+}catch{
+
+document.getElementById("tela").value =
+"Erro";
+
+}
+
+}
+
+document.addEventListener("keydown",function(e){
+
+const tecla = e.key;
+
+if("0123456789+-*/.".includes(tecla)){
+adicionar(tecla);
+}
+
+if(tecla==="Enter"){
+calcular();
+}
+
+if(tecla==="Backspace"){
+apagar();
+}
+
+if(tecla==="Escape"){
+limpar();
+}
+
+});
+
+</script>
+
+</body>
+</html>
